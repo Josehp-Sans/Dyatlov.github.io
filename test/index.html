@@ -1,54 +1,23 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf2ee">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>test — Блокнот</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./notebook.js"></script>
-</head>
-<body>
-  <main class="workspace">
-    <header class="masthead">
-      <div>
-        <p class="section-label">Блокнот</p>
-        <h1>test</h1>
-      </div>
-      <div class="identity">
-        <span id="account">На этом устройстве</span>
-        <button id="auth" type="button" disabled>Войти через Google</button>
-      </div>
-    </header>
-    <p id="auth-notice" class="notice" role="status" hidden></p>
-    <noscript>Включите JavaScript, чтобы пользоваться блокнотом.</noscript>
-    <div class="notebook">
-      <aside class="sidebar" aria-labelledby="notes-heading">
-        <div class="note-heading">
-          <h2 id="notes-heading">Заметки</h2>
-          <button id="new-note" class="primary" type="button">Новая</button>
-        </div>
-        <p id="empty-list" class="muted">Сохранённые заметки появятся здесь.</p>
-        <ul id="notes" class="note-list"></ul>
-      </aside>
-      <section class="writing-area" aria-label="Редактор заметки">
-        <form id="editor">
-          <label for="note-title">Заголовок</label>
-          <input id="note-title" maxlength="120" placeholder="Без названия" autocomplete="off">
-          <label for="note-body">Заметка</label>
-          <textarea id="note-body" maxlength="12000" placeholder="Начните писать…" rows="12"></textarea>
-          <div class="actions">
-            <button class="primary" type="submit">Сохранить</button>
-            <button id="delete-note" class="danger" type="button" hidden>Удалить</button>
-          </div>
-        </form>
-      </section>
-    </div>
-    <footer class="status-bar">
-      <p id="status" role="status">Заметки сохраняются в этом браузере.</p>
-      <p id="storage-notice" class="notice" role="status" hidden>Браузер не смог записать локальную копию. Изменения в памяти пропадут после закрытия страницы, если они ещё не синхронизированы.</p>
-    </footer>
-  </main>
-</body>
-</html>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCld0lpKHsQ2UqoDB1zJU447Q5vT0sx_b0",
+    authDomain: "dyatlovkirill-fb26f.firebaseapp.com",
+    projectId: "dyatlovkirill-fb26f",
+    storageBucket: "dyatlovkirill-fb26f.firebasestorage.app",
+    messagingSenderId: "431874440528",
+    appId: "1:431874440528:web:62b1fc1ef7eef5fba54055",
+    measurementId: "G-8GVTDMSWP8",
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
